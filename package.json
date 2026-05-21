@@ -1,0 +1,21 @@
+{
+  "name": "plantillia-news",
+  "version": "1.0.0",
+  "description": "PlantillIA News — AI-powered autonomous newsletter and blog focused on artificial intelligence and technology.",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.10",
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.1"
+  }
+}

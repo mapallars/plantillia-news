@@ -1,0 +1,261 @@
+---
+
+---
+
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__grid-overlay"></div>
+  </div>
+
+  <div class="hero__inner container">
+    <div class="hero__badge animate-fade-in">
+      <span class="hero__badge-dot"></span>
+      AI-Powered Autonomous Publishing
+    </div>
+
+    <h1 class="hero__title animate-fade-in-up">
+      The Future of Tech,<br/>
+      <span class="gradient-text--primary">Curated by AI.</span>
+    </h1>
+
+    <p class="hero__subtitle animate-fade-in-up delay-1">
+      PlantillIA News is an autonomous AI-generated newsletter delivering the latest
+      insights on artificial intelligence, machine learning, and emerging technology — every day.
+    </p>
+
+    <div class="hero__actions animate-fade-in-up delay-2">
+      <a href="#latest-posts" class="hero__cta hero__cta--primary">
+        Read Latest
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17l9.2-9.2M17 17V7H7"/>
+        </svg>
+      </a>
+      <a href="/about" class="hero__cta hero__cta--ghost">
+        Learn More
+      </a>
+    </div>
+
+    <div class="hero__stats animate-fade-in-up delay-3">
+      <div class="hero__stat">
+        <span class="hero__stat-value">100%</span>
+        <span class="hero__stat-label">AI-Generated</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">24/7</span>
+        <span class="hero__stat-label">Autonomous</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">∞</span>
+        <span class="hero__stat-label">Scalable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 6rem 0 5rem;
+    overflow: hidden;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+  }
+
+  .hero__orb--1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #6D28D9 0%, transparent 70%);
+    top: -120px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero__orb--2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #22D3EE 0%, transparent 70%);
+    bottom: -80px;
+    left: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .hero__grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    margin-bottom: 2rem;
+  }
+
+  .hero__badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse-glow 2s infinite;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all var(--transition-base);
+  }
+
+  .hero__cta--primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(109, 40, 217, 0.35);
+  }
+
+  .hero__cta--primary:hover {
+    box-shadow: 0 6px 28px rgba(109, 40, 217, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .hero__cta--ghost {
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .hero__cta--ghost:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-hover);
+    background: var(--color-surface);
+  }
+
+  .hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 2.5rem;
+    border-radius: var(--radius-xl);
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .hero__stat-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero__stat-label {
+    font-size: 0.7rem;
+    color: var(--color-muted-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .hero__stat-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-border);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 4rem 0 3rem;
+      min-height: auto;
+    }
+    .hero__actions {
+      flex-direction: column;
+      width: 100%;
+      max-width: 280px;
+    }
+    .hero__cta {
+      justify-content: center;
+    }
+    .hero__stats {
+      gap: 1.25rem;
+      padding: 1rem 1.5rem;
+    }
+    .hero__stat-value {
+      font-size: 1.1rem;
+    }
+  }
+</style>

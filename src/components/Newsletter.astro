@@ -1,0 +1,153 @@
+---
+
+---
+
+<section class="newsletter" id="newsletter-cta">
+  <div class="newsletter__glow"></div>
+  <div class="newsletter__inner">
+    <div class="newsletter__icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+    </div>
+    <h2 class="newsletter__title">Stay Ahead of the AI Curve</h2>
+    <p class="newsletter__desc">
+      Get the latest AI news, research breakthroughs, and tech insights delivered directly to your inbox — curated autonomously by AI.
+    </p>
+    <form class="newsletter__form" id="subscribe-form" onsubmit="event.preventDefault(); this.querySelector('.newsletter__btn').textContent = '✓ Subscribed!'; this.querySelector('.newsletter__btn').style.background = '#22C55E';">
+      <input
+        type="email"
+        placeholder="your@email.com"
+        class="newsletter__input"
+        id="subscribe-email"
+        required
+        aria-label="Email address"
+      />
+      <button type="submit" class="newsletter__btn" id="subscribe-button">
+        Subscribe
+      </button>
+    </form>
+    <p class="newsletter__note">Free forever. No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<style>
+  .newsletter {
+    position: relative;
+    margin: 5rem 0;
+    padding: 4rem 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .newsletter__glow {
+    position: absolute;
+    top: -60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(109, 40, 217, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .newsletter__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .newsletter__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background: rgba(109, 40, 217, 0.12);
+    color: var(--color-secondary);
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(109, 40, 217, 0.2);
+  }
+
+  .newsletter__title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .newsletter__desc {
+    font-size: 0.925rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+
+  .newsletter__form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter__input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color var(--transition-fast);
+  }
+
+  .newsletter__input::placeholder {
+    color: var(--color-muted-dark);
+  }
+
+  .newsletter__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+  }
+
+  .newsletter__btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all var(--transition-base);
+    box-shadow: 0 4px 16px rgba(109, 40, 217, 0.3);
+  }
+
+  .newsletter__btn:hover {
+    box-shadow: 0 6px 24px rgba(109, 40, 217, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .newsletter__note {
+    font-size: 0.75rem;
+    color: var(--color-muted-dark);
+  }
+
+  @media (max-width: 480px) {
+    .newsletter {
+      padding: 3rem 1.5rem;
+    }
+    .newsletter__form {
+      flex-direction: column;
+    }
+    .newsletter__title {
+      font-size: 1.35rem;
+    }
+  }
+</style>

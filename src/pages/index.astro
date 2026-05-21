@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import FeaturedPost from '@/components/FeaturedPost.astro';
+import PostCard from '@/components/PostCard.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts');
+const posts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const [featured, ...rest] = posts;
+
+// Collect all unique tags
+const allTags = [...new Set(posts.flatMap(p => p.data.tags))];
+---
+
+<BaseLayout>
+  <Header />
+  <main>
+    <Hero />
+
+    <!-- Featured Post -->
+    {featured && (
+      <section class="section" id="latest-posts">
+        <div class="container">
+          <FeaturedPost
+            title={featured.data.title}
+            description={featured.data.description}
+            date={featured.data.date}
+            author={featured.data.author}
+            tags={featured.data.tags}
+            slug={featured.id}
+            cover={featured.data.cover}
+            body={featured.body}
+          />
+        </div>
+      </section>
+    )}
+
+    <!-- Recent Posts Grid -->
+    {rest.length > 0 && (
+      <section class="section" id="recent-posts">
+        <div class="container">
+          <div class="section__header">
+            <h2 class="section__title">Recent Articles</h2>
+            <p class="section__subtitle">Explore the latest in AI and technology</p>
+          </div>
+          <div class="posts-grid">
+            {rest.map((post, i) => (
+              <div class={`animate-fade-in-up delay-${Math.min(i + 1, 4)}`}>
+                <PostCard
+                  title={post.data.title}
+                  description={post.data.description}
+                  date={post.data.date}
+                  author={post.data.author}
+                  tags={post.data.tags}
+                  slug={post.id}
+                  cover={post.data.cover}
+                  body={post.body}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Tags -->
+    {allTags.length > 0 && (
+      <section class="section" id="categories">
+        <div class="container">
+          <div class="section__header">
+            <h2 class="section__title">Explore Topics</h2>
+            <p class="section__subtitle">Browse articles by category</p>
+          </div>
+          <div class="tags-cloud">
+            {allTags.map(tag => (
+              <span class="tag-pill">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Newsletter -->
+    <div class="container">
+      <Newsletter />
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section__header {
+    margin-bottom: 2.5rem;
+  }
+
+  .section__title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .section__subtitle {
+    font-size: 0.95rem;
+    color: var(--color-muted);
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-base);
+    cursor: default;
+  }
+
+  .tag-pill:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-hover);
+    background: var(--color-surface-hover);
+    box-shadow: var(--shadow-glow);
+  }
+
+  @media (max-width: 768px) {
+    .section {
+      padding: 3rem 0;
+    }
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

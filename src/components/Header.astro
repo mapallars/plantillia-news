@@ -1,0 +1,124 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+];
+---
+
+<header class="header">
+  <div class="header__inner container">
+    <a href="/" class="header__logo" id="site-logo">
+      <span class="header__logo-icon">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6D28D9"/>
+              <stop offset="100%" stop-color="#22D3EE"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="#1E293B"/>
+          <text x="16" y="22" text-anchor="middle" font-family="Inter, system-ui" font-weight="800" font-size="18" fill="url(#logo-grad)">P</text>
+        </svg>
+      </span>
+      <span class="header__logo-text">
+        Plantill<span class="gradient-text">IA</span> News
+      </span>
+    </a>
+
+    <nav class="header__nav" id="main-nav">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class:list={['header__nav-link', { active: currentPath === link.href }]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/rss.xml" class="header__nav-link header__rss" target="_blank" rel="noopener" aria-label="RSS Feed">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11a9 9 0 0 1 9 9"/>
+          <path d="M4 4a16 16 0 0 1 16 16"/>
+          <circle cx="5" cy="19" r="1"/>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    transition: opacity var(--transition-fast);
+  }
+
+  .header__logo:hover {
+    opacity: 0.85;
+  }
+
+  .header__logo-icon {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .header__nav-link {
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition: all var(--transition-fast);
+  }
+
+  .header__nav-link:hover,
+  .header__nav-link.active {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  .header__rss {
+    display: flex;
+    align-items: center;
+    padding: 0.45rem;
+    margin-left: 0.25rem;
+  }
+
+  @media (max-width: 480px) {
+    .header__logo-text {
+      font-size: 0.95rem;
+    }
+    .header__nav-link {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+    }
+  }
+</style>
